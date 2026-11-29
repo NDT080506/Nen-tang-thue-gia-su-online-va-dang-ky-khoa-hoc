@@ -17,6 +17,7 @@ public interface TutorProfileMapper {
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "userId", source = "user.id")
+    @Mapping(target = "displayName", source = "user.displayName")
     TutorProfileResponse toTutorProfileResponse(TutorProfile tutorProfile);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)

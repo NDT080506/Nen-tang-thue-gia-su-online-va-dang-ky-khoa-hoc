@@ -12,12 +12,21 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 @Repository
 public interface WalletRepository extends JpaRepository<Wallet, String> {
+
+    @Modifying
+    @Query(value = """
+					INSERT INTO wallets (id, user_id, type, available_balance, holding_balance, created_at, updated_at)
+					VALUES (:id, :userId, 'NORMAL', 0, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+					ON CONFLICT DO NOTHING
+					""", nativeQuery = true)
+    void createNormalWalletIfMissing(@Param("id") String id, @Param("userId") String userId);
 
     boolean existsByType(WalletType type);
 

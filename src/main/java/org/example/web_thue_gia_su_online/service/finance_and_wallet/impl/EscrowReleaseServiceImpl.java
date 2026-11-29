@@ -75,7 +75,13 @@ public class EscrowReleaseServiceImpl implements EscrowReleaseService {
 
         Wallet tutorWallet = walletRepository
                 .findByUserIdAndTypeForUpdate(tutorId, WalletType.NORMAL)
-                .orElseThrow(() -> new IllegalStateException("Không tìm thấy ví của gia sư"));
+                .orElseGet(() -> {
+                    walletRepository.createNormalWalletIfMissing(
+                            UUID.randomUUID().toString(), tutorId);
+                    return walletRepository
+                            .findByUserIdAndTypeForUpdate(tutorId, WalletType.NORMAL)
+                            .orElseThrow(() -> new IllegalStateException("Không tìm thấy ví của gia sư"));
+                });
 
         // 5. Tìm và khóa ví nền tảng```
         List<Wallet> platformWallets = walletRepository.findByTypeForUpdate(WalletType.PLATFORM);

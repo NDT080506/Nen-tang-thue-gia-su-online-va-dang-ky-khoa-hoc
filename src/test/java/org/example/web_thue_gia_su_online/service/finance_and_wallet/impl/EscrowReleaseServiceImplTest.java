@@ -3,6 +3,8 @@ package org.example.web_thue_gia_su_online.service.finance_and_wallet.impl;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -121,6 +123,19 @@ class EscrowReleaseServiceImplTest {
                 List.of(TransactionType.ESCROW_RELEASE, TransactionType.ESCROW_RELEASE),
                 savedTransactions.stream().map(PaymentTransaction::getType).toList());
         verify(paymentTransactionRepository).saveAll(anyList());
+    }
+
+    @Test
+    void creditsTheTutorWhenTheirWalletDoesNotExistYet() {
+        tutorWallet.setAvailableBalance(0);
+        when(walletRepository.findByUserIdAndTypeForUpdate("tutor", WalletType.NORMAL))
+                .thenReturn(Optional.empty(), Optional.of(tutorWallet));
+
+        escrowReleaseService.settleEnrollmentPayment(enrollment);
+
+        verify(walletRepository).createNormalWalletIfMissing(anyString(), eq("tutor"));
+        assertEquals(80, tutorWallet.getAvailableBalance());
+        assertEquals(0, studentWallet.getHoldingBalance());
     }
 
     @Test

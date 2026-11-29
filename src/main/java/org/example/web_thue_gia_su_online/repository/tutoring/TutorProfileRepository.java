@@ -20,6 +20,7 @@ public interface TutorProfileRepository extends JpaRepository<TutorProfile, Stri
     @Query("""
 		SELECT new org.example.web_thue_gia_su_online.dto.response.tutoring.TutorProfileResponse(
 			tp.user.id,
+			tp.user.displayName,
 			tp.bio,
 			tp.subjectsCanTeach,
 			tp.rating,
@@ -33,6 +34,7 @@ public interface TutorProfileRepository extends JpaRepository<TutorProfile, Stri
     @Query("""
 		SELECT new org.example.web_thue_gia_su_online.dto.response.tutoring.TutorProfileResponse(
 			tp.user.id,
+			tp.user.displayName,
 			tp.bio,
 			tp.subjectsCanTeach,
 			tp.rating,

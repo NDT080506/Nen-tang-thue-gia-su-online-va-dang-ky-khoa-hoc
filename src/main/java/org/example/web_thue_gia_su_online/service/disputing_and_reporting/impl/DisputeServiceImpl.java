@@ -144,13 +144,11 @@ public class DisputeServiceImpl implements DisputeService {
 
     private void validateEnrollmentPayment(CourseEnrollment enrollment) {
 
-        boolean escrowIsHeld = enrollment.getStatus() == EnrollmentStatus.ACTIVE
+        boolean paymentCompleted = enrollment.getStatus() == EnrollmentStatus.ACTIVE
                 && paymentTransactionRepository.existsByEnrollment_IdAndTypeAndStatus(
-                        enrollment.getId(), TransactionType.ESCROW_HOLD, TransactionStatus.SUCCESS)
-                && !paymentTransactionRepository.existsByEnrollment_IdAndTypeAndStatus(
-                        enrollment.getId(), TransactionType.ESCROW_RELEASE, TransactionStatus.SUCCESS);
+                        enrollment.getId(), TransactionType.ESCROW_HOLD, TransactionStatus.SUCCESS);
 
-        if (!escrowIsHeld) {
+        if (!paymentCompleted) {
             throw new AppException(ErrorCode.PAYMENT_NOT_COMPLETED);
         }
     }

@@ -15,6 +15,7 @@ import lombok.experimental.FieldDefaults;
 public class TutorProfileResponse {
 
     String userId;
+    String displayName;
     String bio;
     String subjectsCanTeach;
     BigDecimal rating;
